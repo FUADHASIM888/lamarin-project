@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lamarin — CV &amp; Surat Lamaran Builder</title>
+<meta name="description" content="Buat CV dan surat lamaran kerja profesional dengan mudah. Pratinjau A4 langsung, banyak template, ekspor PDF dan Word. Data tersimpan di perangkat Anda.">
+<meta name="claude:search" content="Aplikasi web untuk menulis CV dan surat lamaran pekerjaan dalam bahasa Indonesia. Isi form data diri, pilih template, lihat pratinjau A4 secara langsung, lalu unduh PDF atau Word. Mirip pembuat surat lamaran atau CV builder.">
+<meta name="theme-color" content="#071B49">
+<link rel="icon" type="image/png" href="assets/img/favicon-64.png">
+<script>
+/* Terapkan tema sebelum render pertama agar tidak berkedip */
+try{var __t=localStorage.getItem('cvlb-theme');if(__t==='dark'||__t==='light')document.documentElement.dataset.theme=__t}catch(e){}
+</script>
+<!-- Font dokumen (pilihan font di editor). Tanpa internet dipakai font bawaan komputer. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@400;700&family=Roboto:wght@400;700&family=Montserrat:wght@400;700&family=Poppins:wght@400;500;700&family=Saira:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/landing.css">
+<link rel="stylesheet" href="assets/css/dashboard.css">
+<link rel="stylesheet" href="assets/css/editor.css">
+<link rel="stylesheet" href="assets/css/auth.css">
+<style id="lcss">
+.lt{font-size:16px;line-height:1.38;color:#000}
+.lt p{margin:0 0 10px}
+.lt .r{text-align:right}
+.lt .ind{text-indent:36px}
+.lt .j{text-align:justify}
+.lt table{border-collapse:collapse;margin:0 0 10px 36px}
+.lt td{padding:1px 0;vertical-align:top;font-size:inherit}
+.lt td:first-child{width:170px;padding-right:6px;white-space:nowrap}
+.lt ol{margin:0 0 10px;padding-left:56px}
+.lt .sig{width:230px;margin:26px 0 0 auto;text-align:center}
+.lt .sig img{height:62px;display:block;margin:6px auto}
+.lt .sig .gap{height:62px}
+.lt .sig u{font-weight:400}
+.lt .ph{color:#9aa3b2}
+.lt-klasik{font-family:'Times New Roman',Times,serif}
+.lt-modern{font-family:Arial,Helvetica,sans-serif;font-size:14.5px;line-height:1.5}
+.lt-modern .ind{text-indent:0}
+.lt-modern p{margin-bottom:12px}
+.lt-modern td:first-child{width:165px}
+.lt-modern table{margin-left:0}
+.lt-modern ol{padding-left:22px}
+.lt-ringkas{font-family:'Times New Roman',Times,serif;font-size:14.5px;line-height:1.28}
+.lt-ringkas p{margin-bottom:7px}
+.lt-ringkas .sig{margin-top:16px}
+.lt-elegan{font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.5;border-top:3px double #333;padding-top:16px}
+.lt-elegan .r{font-style:italic}
+.lt-elegan p{margin-bottom:12px}
+.lt-minimalis{font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:15px;line-height:1.65;letter-spacing:.1px}
+.lt-minimalis .ind{text-indent:0}
+.lt-minimalis p{margin-bottom:14px}
+.lt-minimalis table{margin-left:0}
+.lt-minimalis td:first-child{color:#555;width:160px}
+.lt-minimalis ol{padding-left:22px}
+.lt-eksekutif{font-family:Cambria,Garamond,'Times New Roman',serif;font-size:15.5px;line-height:1.45}
+.lt-eksekutif td:first-child{font-weight:700}
+.lt-eksekutif .sig{margin-top:34px}
+.lt-eksekutif .sig u{font-weight:700}
+.cv{font-family:Arial,Helvetica,sans-serif;line-height:1.38;color:#000}
+.cv h1{margin:0 0 6px;text-align:center;font-size:2.1em;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;line-height:1.15}
+.cv .ct{text-align:center;font-size:.92em;line-height:1.5;margin-bottom:8px}
+.cv .lk{color:#1a4fb8;text-decoration:underline}
+.cv .sm{margin:0 0 6px;text-align:justify}
+.cv h2{margin:13px 0 6px;padding-bottom:2px;border-bottom:1.6px solid #000;font-size:1.02em;font-weight:600;text-transform:uppercase;letter-spacing:.2px}
+.cv .e{margin:0 0 7px}
+.cv .l{display:flex;justify-content:space-between;gap:14px}
+.cv .l>span:last-child{text-align:right;flex:none}
+.cv ul{margin:2px 0 0;padding-left:20px}
+.cv li{margin:0 0 1px}
+.cv .sk{display:grid;grid-template-columns:112px 1fr;gap:0 12px;margin-bottom:3px}
+.cv-biru h1,.cv-biru .ct{text-align:left}
+.cv-biru h1{color:var(--ac,#1a5fd0);font-size:2.3em;letter-spacing:.5px}
+.cv-biru h2{color:var(--ac,#1a5fd0);border-bottom:2px solid var(--ac,#1a5fd0)}
+.cv-serif{font-family:'Times New Roman',Times,serif}
+.cv-serif h1{font-weight:600;letter-spacing:2px}
+.cv-serif h2{text-transform:none;font-variant:small-caps;font-size:1.15em;border-bottom:1px solid #000;letter-spacing:.5px}
+.cv-adelaide h1{text-align:left;font-size:2.1em;letter-spacing:.5px}
+.cv-adelaide .ct{text-align:left}
+.cv-adelaide h2{border-bottom:0;padding-bottom:0;font-weight:700;font-size:1.05em;margin:14px 0 5px}
+.cv-structura h1{color:var(--ac,#4466b0);font-size:2.1em;letter-spacing:0}
+.cv-structura .sm{background:var(--tn,#f4f6fb);padding:6px 8px;margin-bottom:8px}
+.cv-structura h2{color:var(--ac,#4466b0);border-bottom:2px solid var(--ac,#4466b0);font-size:.9em;font-weight:700;margin:12px 0 6px}
+.cv-structura .sk span:first-child,.cv-columbia .sk span:first-child{font-weight:700}
+.cv-columbia h1{font-size:1.9em;letter-spacing:.5px}
+.cv-columbia .hr{border-top:1px solid #333;margin:2px 0 6px}
+.cv-columbia h2{text-align:center;border-top:1px solid #333;border-bottom:1px solid #333;padding:3px 0;margin:10px 0 7px;font-size:.95em;font-weight:700}
+.cv-columbia .l>span:last-child{font-weight:700}
+.cv-stanford h1{text-align:left;font-size:2em;letter-spacing:.3px}
+.cv-stanford .ct{text-align:left;margin-bottom:3px}
+.cv-stanford .ci{display:inline-block;margin-right:14px}
+.cv-stanford .ic{width:12px;height:12px;vertical-align:-2px;margin-right:4px}
+.cv-stanford .sm{margin-bottom:8px}
+.cv-stanford .hr{border-bottom:2px solid #e3e6ea;margin:8px 0 4px}
+.cv-stanford h2{border-bottom:0;padding-bottom:0;font-weight:700;font-size:.95em;margin:12px 0 5px}
+.cv-stanford .tl{border-left:2px solid #d0d3d8;margin-left:4px;padding-left:14px}
+.cv-stanford .tl .e{position:relative}
+.cv-stanford .tl .e::before{content:'';position:absolute;left:-19px;top:3px;width:8px;height:8px;border-radius:50%;background:#b5b9bf}
+.page.cvk{padding:0}
+.cv-kr{display:grid;grid-template-columns:232px 1fr;grid-template-rows:auto 1fr;min-height:1123px;font-family:Montserrat,Arial,sans-serif;line-height:1.45}
+.cv-kr h1{text-align:left;text-transform:none;letter-spacing:0;font-size:2.2em;font-weight:700;margin:0;line-height:1.1;color:var(--ac)}
+.cv-kr .kp{display:flex;justify-content:center;align-items:center;padding:34px 0 18px}
+.cv-kr .pic{width:132px;height:132px;border-radius:50%;background:#ddd center/cover no-repeat;border:4px solid #fff;box-sizing:border-box}
+.cv-kr .pic.ini{display:grid;place-items:center;font-size:2.4em;font-weight:700;color:var(--ac);background:var(--tn)}
+.cv-kr .kn{display:flex;align-items:center;padding:34px 36px 18px 26px}
+.cv-kr .ka{padding:12px 22px 30px;font-size:.92em}
+.cv-kr .km{padding:12px 36px 30px 26px}
+.cv-kr h2{margin:16px 0 7px;font-size:1em;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ac);border:0;padding:0}
+.cv-kr .km h2{border-bottom:1.5px solid var(--ac);padding-bottom:2px}
+.cv-kr .sm{text-align:justify;margin:0 0 4px}
+.cv-kr .dp{margin-bottom:6px}.cv-kr .dp b,.cv-kr .ks b{display:block;font-weight:700}
+.cv-kr .ki{display:flex;gap:7px;margin-bottom:5px;word-break:break-word;align-items:flex-start}
+.cv-kr .ki svg{flex:none;width:12px;height:12px;margin-top:3px}
+.cv-kr .ks{margin-bottom:7px}
+.cv-ksamping .kp,.cv-ksamping .ka{background:var(--ac);color:#fff}
+.cv-ksamping .ka h2{color:#fff;border-bottom:1px solid rgba(255,255,255,.55);padding-bottom:2px}
+.cv-ksamping .pic.ini,.cv-kbanner .pic.ini{background:rgba(255,255,255,.25);color:#fff}
+.cv-kbanner .kp,.cv-kbanner .kn{background:var(--ac)}
+.cv-kbanner h1{color:#fff}
+.cv-kbanner .ka{background:#f1f2f4}
+.cv-kbanner .ka h2{background:var(--ac);color:#fff;padding:3px 10px;border-radius:3px}
+.cv-kpil .pic{border-radius:30px}
+.cv-kpil .ka{background:var(--tn)}
+.cv-kpil h2,.cv-kpil .km h2{display:inline-block;background:var(--ac);color:#fff;border:0;padding:3px 14px;border-radius:99px}
+.cv-kpil .km h2+*{margin-top:2px}
+.cv-kgaris .ka h2{display:inline-block;border-bottom:2px solid var(--ac);padding-bottom:1px}
+.cv-kgaris .km h2::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ac);margin-right:8px}
+.cv-kr{box-sizing:border-box}
+.cv-kcharcoal .kp,.cv-kcharcoal .ka{background:#3b3b3d;color:#fff}
+.cv-kcharcoal .ka h2{color:var(--ac);border-bottom:1.5px solid var(--ac);padding-bottom:2px}
+.cv-kcharcoal .pic{border-color:var(--ac)}
+.cv-kcharcoal .pic.ini,.cv-kdual .pic.ini{background:rgba(255,255,255,.15);color:#fff}
+.cv-kpanel .kp{padding:40px 30px 18px 20px}
+.cv-kpanel .pic{border-radius:0;border:0;width:130px;height:150px;box-shadow:14px -14px 0 var(--ac)}
+.cv-kpanel h1{color:#333}
+.cv-kpanel h1::after{content:'';display:block;width:60px;height:4px;background:var(--ac);margin-top:8px}
+.cv-kpanel .ka{background:var(--ac);color:#fff}
+.cv-kpanel .ka h2{color:#fff;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px}
+.cv-kpanel .sm{background:#eceef0;padding:8px 10px}
+.cv-kpanel .km h2{color:#333;border-bottom:2px solid var(--ac)}
+.cv-kcapsule .kp{background:var(--ac);margin:22px 0 0 22px;border-radius:70px 0 0 70px;padding:10px 0}
+.cv-kcapsule .kn{background:var(--ac);margin:22px 22px 0 0;border-radius:0 70px 70px 0}
+.cv-kcapsule h1{color:#fff}
+.cv-kcapsule .pic.ini{background:rgba(255,255,255,.25);color:#fff}
+.cv-kcapsule .ka h2{border-bottom:2px solid var(--ac);padding-bottom:1px}
+.cv-kfoto .kp{background:var(--ac);padding:0}
+.cv-kfoto .pic{width:100%;height:232px;border-radius:0;border:0}
+.cv-kfoto .pic.ini{background:rgba(255,255,255,.2);color:#fff}
+.cv-kfoto .ka{background:var(--ac);color:#fff}
+.cv-kfoto .ka h2{color:#fff;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px}
+.cv-kfoto h1{font-family:Georgia,'Times New Roman',serif}
+.cv-kpastel .kp,.cv-kpastel .kn{background:var(--tn)}
+.cv-kpastel .ka{background:#3b3b3d;color:#fff}
+.cv-kpastel .ka h2{color:#fff;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:2px}
+.cv-kpastel h1{color:#333}
+.cv-kpastel .pic{border-color:var(--ac)}
+.cv-kbata .kp,.cv-kbata .ka{background:var(--ac);color:#fff}
+.cv-kbata h1{font-family:Georgia,'Times New Roman',serif}
+.cv-kbata .pic.ini{background:rgba(255,255,255,.25);color:#fff}
+.cv-kbata .ka h2{color:#fff;border:1.5px solid #fff;border-radius:99px;padding:2px 12px;display:inline-block}
+.cv-kbata .km h2{border:1.5px solid var(--ac);border-radius:99px;padding:2px 14px;display:inline-block}
+.cv-kdual .kp,.cv-kdual .ka{background:#3b3b3d;color:#fff}
+.cv-kdual .kn{background:var(--ac)}
+.cv-kdual h1{color:#fff}
+.cv-kdual .ka h2{background:var(--ac);color:#fff;padding:3px 22px;margin-left:-22px;margin-right:-22px}
+.cv-kblok{background:#f3f3f5}
+.cv-kblok .kp{padding:44px 20px 18px 10px}
+.cv-kblok .pic{border-radius:0;border:0;width:130px;height:150px;box-shadow:12px -12px 0 var(--ac)}
+.cv-kblok .ka h2{border-bottom:1.5px solid var(--ac);padding-bottom:2px}
+.cv-kblok .km h2{border-bottom:0;font-size:1.05em}
+.cv-kserif h1{font-family:Georgia,'Times New Roman',serif;font-size:2.3em}
+.cv-kserif .pic{border:0;box-shadow:0 0 0 5px var(--tn)}
+.cv-kserif .ka h2{background:#eceef0;color:#444;border-radius:99px;padding:3px 12px}
+.cv-kserif .km h2{border-bottom:0}
+.cv-kserif .km h2::after{content:'';display:block;width:34px;height:3px;background:var(--ac);margin-top:3px}
+.cv-kbar2{border-top:14px solid var(--ac)}
+.cv-kbar2 .pic{border:4px solid var(--ac)}
+.cv-kbar2 h1{color:#333}
+.cv-kbar2 .ka h2{text-align:center;color:#333}
+.cv-kbar2 .ka h2::after{content:'';display:block;width:34px;height:3px;background:var(--ac);margin:3px auto 0}
+.cv-kbar2 .km h2{color:#333;border-bottom:2px solid #333}
+.cv-ktimeline .pic{border-radius:0;border:0;width:130px;height:150px}
+.cv-ktimeline h1{color:#333}
+.cv-ktimeline .ka h2{display:inline-block;color:#333;border-bottom:4px solid var(--ac);padding-bottom:1px}
+.cv-ktimeline .km{border-left:2px solid #d5d7da;margin-left:14px;padding-left:24px}
+.cv-ktimeline .km h2{color:#333;border-bottom:0;position:relative}
+.cv-ktimeline .km h2::before{content:'';position:absolute;left:-31px;top:50%;margin-top:-5px;width:10px;height:10px;border-radius:50%;background:var(--ac)}
+
+</style>
+</head>
+<body data-view="landing">
+<script>
+(function(){var h=location.hash,b=document.body;b.dataset.view=/^#\/editor/.test(h)?'editor':/^#\/app/.test(h)?'dash':/^#\/(login|register|forgot|reset)$/.test(h)?'auth':'landing'})();
+</script>
+<noscript><p style="padding:24px;font:16px sans-serif">Aplikasi ini memerlukan JavaScript. Aktifkan JavaScript pada browser Anda.</p></noscript>
+
+<!-- ===== sprite ikon ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <defs>
+  <symbol id="logo" viewBox="0 0 40 40"><image href="assets/img/logo-mark.png" width="40" height="40" preserveAspectRatio="xMidYMid meet"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M9 21V9"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2.4"/><circle cx="9" cy="12" r="2.4"/><circle cx="17" cy="18" r="2.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></symbol>
+  <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><rect x="7" y="14" width="10" height="7"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8 17v-4h1.6a1.4 1.4 0 0 1 0 2.8H8M13 13v4M13 13h1.2a2 2 0 0 1 0 4H13"/></symbol>
+  <symbol id="i-word" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8 12l1.5 6L12 13l2.5 5L16 12"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="M12 4v16M6 9h3M6 13h3M15 9h3M15 13h3"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3M6 7l6-6 6 6M4 21h16" transform="translate(0 2)"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h9"/></symbol>
+</defs>
+</svg>
+
+<!-- ===== loader & transisi ===== -->
+<div id="splash" role="status" aria-live="polite" aria-label="Memuat Lamarin">
+ <div class="splash-mark">
+  <img class="splash-logo" src="assets/img/logo-loading.png" width="76" height="76" alt="Lamarin">
+  <span class="splash-t">Lamarin</span>
+  <span class="splash-bar" aria-hidden="true"><i></i></span>
+ </div>
+</div>
+<div id="curtain" aria-hidden="true">
+ <div class="splash-mark">
+  <img class="splash-logo" src="assets/img/logo-loading.png" width="64" height="64" alt="">
+  <span class="splash-t">Lamarin</span>
+  <span class="splash-bar" aria-hidden="true"><i></i></span>
+ </div>
+</div>
+
+<!-- =====================================================
+     1. LANDING PAGE
+     ===================================================== -->
+<div id="landing">
+ <header class="lp-nav" id="lpNav">
+  <div class="lp-w lp-pad lp-nav__in">
+   <a class="lp-brand" href="#home" data-scroll="home" aria-label="Lamarin, ke atas"><img class="lm-logo-full lm-logo-dark" src="assets/img/logo-full.png" alt="LAMARIN"><img class="lm-logo-img lm-logo-light" src="assets/img/logo-mark.png" width="34" height="34" alt=""><b class="lm-logo-light">LAMARIN</b></a>
+   <nav class="lp-menu" aria-label="Navigasi utama">
+    <a href="#home" data-scroll="home" class="on">Home</a>
+    <a href="#features" data-scroll="features">Features</a>
+    <a href="#templates" data-scroll="templates">Templates</a>
+    <a href="#about" data-scroll="about">About</a>
+   </nav>
+   <div class="lp-nav__act">
+    <button type="button" class="ibtn lp-theme" data-theme-toggle aria-label="Ganti mode gelap atau terang" title="Mode gelap / terang"><svg class="i m"><use href="#i-moon"/></svg><svg class="i s"><use href="#i-sun"/></svg></button>
+    <a class="btn lp-login" href="#/login" data-auth="out">Login</a>
+    <a class="btn pri" href="#/app">Mulai Sekarang <svg class="i sm go"><use href="#i-arrow"/></svg></a>
+    <button type="button" class="ibtn lp-burger" id="lpBurger" aria-label="Buka menu" aria-expanded="false" aria-controls="lpDrawer"><svg class="i"><use href="#i-menu"/></svg></button>
+   </div>
+  </div>
+ </header>
+ <div class="lp-drawer" id="lpDrawer" aria-hidden="true">
+  <a href="#home" data-scroll="home" style="--i:0">Home <svg class="i lg"><use href="#i-arrow"/></svg></a>
+  <a href="#features" data-scroll="features" style="--i:1">Features <svg class="i lg"><use href="#i-arrow"/></svg></a>
+  <a href="#templates" data-scroll="templates" style="--i:2">Templates <svg class="i lg"><use href="#i-arrow"/></svg></a>
+  <a href="#about" data-scroll="about" style="--i:3">About <svg class="i lg"><use href="#i-arrow"/></svg></a>
+  <a class="btn pri lg" href="#/app" style="--i:4;font-size:14px;padding:20px 26px;--b-bg:var(--yellow);--b-fg:#071B49;--b-bd:var(--yellow);--sweep:#F8FAFC;--sweep-fg:#071B49">Mulai Sekarang <svg class="i go"><use href="#i-arrow"/></svg></a>
+ </div>
+
+ <main>
+  <!-- ---------- HERO ---------- -->
+  <section class="lp-hero" id="home" aria-labelledby="hero-title">
+   <h1 class="lp-h1" id="hero-title">
+    <span class="ln" style="--i:0"><span>Your Career.</span></span>
+    <span class="ln" style="--i:1"><span class="ol">Your Story.</span></span>
+    <span class="ln" style="--i:2"><span>Your <span class="hl">Next Move.</span></span></span>
+   </h1>
+   <div class="lp-stage">
+    <div class="lp-green on-dark">
+     <p class="lead">Dokumen karier yang rapi. Selesai dalam hitungan menit.</p>
+     <p class="sub">Buat CV dan surat lamaran profesional dengan mudah. Tampilkan potensi terbaikmu dan tingkatkan peluang mendapatkan pekerjaan impian.</p>
+     <div class="lp-cta">
+      <a class="btn pri lg" href="#/app/new/cv">Mulai Buat CV <svg class="i go"><use href="#i-arrow"/></svg></a>
+      <a class="alink" href="#templates" data-scroll="templates">Jelajahi Template <svg viewBox="0 0 46 12" aria-hidden="true"><path d="M0 6h45M39 1l6 5-6 5"/></svg></a>
+     </div>
+    </div>
+    <div class="lp-black">
+     <div class="lp-kpi"><b data-kpi="cv">22</b><span>Template CV</span></div>
+     <div class="lp-kpi"><b data-kpi="surat">6</b><span>Gaya surat</span></div>
+     <div class="lp-kpi"><b>2</b><span>Ekspor PDF &amp; Word</span></div>
+    </div>
+    <div class="lp-art" id="lpArt">
+     <div class="g-main" aria-hidden="true"><svg viewBox="0 0 260 260"><g class="g-sh1"><polygon fill="#0875F9" points="100,0 260,160 260,260 100,100"/></g><g class="g-sh2"><polygon fill="#0B2D6B" points="0,100 100,100 260,260 160,260"/></g><rect class="g-sq" width="100" height="100" fill="#20A4F3"/></svg></div>
+     <div class="g-ring" aria-hidden="true"></div><div class="g-dot" aria-hidden="true"></div>
+     <div class="sheet sheet-lt" id="sheetLt" aria-hidden="true"></div>
+     <div class="sheet sheet-cv" id="sheetCv" role="img" aria-label="Contoh tampilan CV profesional"></div>
+     <span class="tag a">ATS-Friendly</span><span class="tag b">PDF &amp; Word</span>
+     <a class="g-ar" href="#features" data-scroll="features" aria-label="Gulir ke fitur"><svg viewBox="0 0 24 56" aria-hidden="true"><path d="M12 2v50M3 43l9 9 9-9"/></svg><span>SCROLL</span></a>
+    </div>
+   </div>
+  </section>
+
+  <div class="lp-mq" aria-hidden="true"><div class="lp-mq__t">
+   <span>CV Builder <i></i></span><span>Surat Lamaran <i></i></span><span>Live Preview <i></i></span><span>Export PDF <i></i></span><span>Export Word <i></i></span><span>Dark Mode <i></i></span>
+   <span>CV Builder <i></i></span><span>Surat Lamaran <i></i></span><span>Live Preview <i></i></span><span>Export PDF <i></i></span><span>Export Word <i></i></span><span>Dark Mode <i></i></span>
+  </div></div>
+
+  <!-- ---------- FEATURES ---------- -->
+  <section class="lp-sec lp-pad" id="features" aria-labelledby="ft-title">
+   <div class="lp-w">
+    <header class="lp-sh rv"><span class="num">01</span><h2 id="ft-title">Built for <span class="ol">getting</span> hired</h2><p>Semua yang kamu perlukan untuk menyusun dokumen lamaran yang rapi, dalam satu workspace.</p></header>
+    <div class="lp-fg rv">
+     <article class="ft g w2"><div class="tp-r"><svg class="i ic"><use href="#i-file"/></svg><span class="n">01</span></div><div><h3>CV Builder</h3><p>Isi profil, pendidikan, pengalaman, skill, dan sertifikasi. Tambah bagian sendiri, atur urutan, dan cek skor CV-mu.</p></div></article>
+     <article class="ft"><div class="tp-r"><svg class="i ic"><use href="#i-mail"/></svg><span class="n">02</span></div><div><h3>Surat Lamaran Kerja</h3><p>Format baku Indonesia lengkap dengan lampiran dan tanda tangan digital. Bisa diisi otomatis dari CV.</p></div></article>
+     <article class="ft y"><div class="tp-r"><svg class="i ic"><use href="#i-layout"/></svg><span class="n">03</span></div><div><h3>Professional Templates</h3><p>Dari ATS-friendly sampai kreatif. Warna dan font mudah diganti.</p></div></article>
+     <article class="ft"><div class="tp-r"><svg class="i ic"><use href="#i-split"/></svg><span class="n">04</span></div><div><h3>Live Document Preview</h3><p>Pratinjau A4 berubah seketika saat kamu mengetik.</p></div></article>
+     <article class="ft"><div class="tp-r"><svg class="i ic"><use href="#i-pdf"/></svg><span class="n">05</span></div><div><h3>Export PDF</h3><p>PDF siap kirim dengan tampilan sama seperti preview.</p></div></article>
+     <article class="ft"><div class="tp-r"><svg class="i ic"><use href="#i-word"/></svg><span class="n">06</span></div><div><h3>Export Word</h3><p>File .docx yang bisa diedit lagi di Word atau Google Docs.</p></div></article>
+     <article class="ft k"><div class="tp-r"><svg class="i ic"><use href="#i-db"/></svg><span class="n">07</span></div><div><h3>Document Management</h3><p>Simpan banyak dokumen. Ganti nama, duplikat, favorit, cari, urutkan. Tersimpan otomatis.</p></div></article>
+     <article class="ft k w4"><svg class="i ic"><use href="#i-moon"/></svg><div class="txt"><h3>Dark Mode</h3><p>Nyaman untuk begadang menyusun lamaran. Coba langsung, tema akan berlaku di seluruh aplikasi.</p></div><button type="button" class="lp-tog" data-theme-toggle aria-label="Aktifkan atau matikan mode gelap"><span class="sw2"></span>Toggle tema</button></article>
+    </div>
+   </div>
+  </section>
+
+  <!-- ---------- HOW IT WORKS ---------- -->
+  <section class="lp-sec lp-pad lp-how on-dark" id="how" aria-labelledby="how-title">
+   <div class="lp-w">
+    <header class="lp-sh rv"><span class="num">02</span><h2 id="how-title">How it <span class="ol">works</span></h2><p>Tiga langkah dari halaman kosong ke dokumen yang siap dikirim.</p></header>
+    <div class="lp-steps">
+     <article class="st rv"><span class="big" aria-hidden="true">01</span><h3>Isi informasi pribadi &amp; pengalaman</h3><p>Ketik data dirimu di form yang sederhana. Pratinjau dokumen langsung menyesuaikan.</p>
+      <div class="viz v1" aria-hidden="true">
+       <div class="vf-top"><span class="vf-av"></span><div class="vf-meta"><i class="vf-l lg"></i><i class="vf-l sm"></i></div><span class="vf-dot"></span></div>
+       <div class="vf-field"><span class="vf-bar"></span></div>
+       <div class="vf-field"><span class="vf-bar b2"></span></div>
+      </div>
+     </article>
+     <article class="st rv" style="--d:.12s"><span class="big" aria-hidden="true">02</span><h3>Pilih template profesional</h3><p>Coba berbagai gaya tanpa kehilangan isi. Ganti warna, font, dan ukuran sesukamu.</p>
+      <div class="viz v2" aria-hidden="true">
+       <div class="vt"><i class="vt-h"></i><i class="vt-l"></i><i class="vt-l s"></i><i class="vt-l"></i></div>
+       <div class="vt on"><span class="vt-ck">✓</span><i class="vt-side"></i><div class="vt-m"><i class="vt-h"></i><i class="vt-l"></i><i class="vt-l s"></i><i class="vt-l"></i></div></div>
+       <div class="vt"><i class="vt-hd"></i><i class="vt-l"></i><i class="vt-l s"></i><i class="vt-l"></i></div>
+      </div>
+     </article>
+     <article class="st rv" style="--d:.24s"><span class="big" aria-hidden="true">03</span><h3>Download CV atau surat lamaran</h3><p>Unduh sebagai PDF atau Word, atau cetak langsung. Siap dikirim ke perekrut.</p>
+      <div class="viz v3" aria-hidden="true">
+       <div class="vd-row">
+        <div class="vd-doc"><i class="vd-h"></i><i class="vd-l"></i><i class="vd-l s"></i><i class="vd-l"></i></div>
+        <div class="vd-info"><div class="vd-tags"><span class="vd-tag pdf">PDF</span><span class="vd-tag doc">DOCX</span></div><div class="vd-btn"><svg viewBox="0 0 24 24"><path d="M12 4v12m0 0-4-4m4 4 4-4M5 20h14"/></svg><span>Siap diunduh</span></div></div>
+       </div>
+       <div class="vd-prog"><i></i></div>
+      </div>
+     </article>
+    </div>
+   </div>
+  </section>
+
+  <!-- ---------- TEMPLATES ---------- -->
+  <section class="lp-sec lp-pad lp-tpl" id="templates" aria-labelledby="tp-title">
+   <div class="lp-w">
+    <header class="lp-sh rv"><span class="num">03</span><h2 id="tp-title">Pick your <span class="ol">style</span></h2><p>Contoh di bawah dirender langsung dari template asli di aplikasi.</p></header>
+    <div class="lp-tbar rv">
+     <div class="chips" role="group" aria-label="Filter template" id="lpFilter"><button type="button" class="chip on" data-f="all">Semua</button><button type="button" class="chip" data-f="cv">CV</button><button type="button" class="chip" data-f="surat">Surat Lamaran</button></div>
+     <a class="alink" href="#/app/templates">Semua template <svg viewBox="0 0 46 12" aria-hidden="true"><path d="M0 6h45M39 1l6 5-6 5"/></svg></a>
+    </div>
+    <div class="lp-gal" id="lpGal" aria-live="polite"></div>
+   </div>
+  </section>
+
+  <!-- ---------- ABOUT ---------- -->
+  <section class="lp-sec lp-pad" id="about" aria-labelledby="ab-title">
+   <div class="lp-w lp-about">
+    <div class="rv">
+     <span class="eyebrow">04 — About</span>
+     <h2 id="ab-title" style="margin-top:22px">No sign-up. <span class="ol">No server.</span> <mark>Just your best document.</mark></h2>
+    </div>
+    <div class="lp-pts rv" style="--d:.1s">
+     <div class="pt"><span class="n">A</span><h3>Data tetap di perangkatmu</h3><p>Semua dokumen tersimpan di browser (localStorage). Tidak ada akun, tidak ada unggahan ke server.</p></div>
+     <div class="pt"><span class="n">B</span><h3>Tersimpan otomatis</h3><p>Setiap perubahan disimpan otomatis, lengkap dengan undo dan redo.</p></div>
+     <div class="pt"><span class="n">C</span><h3>Siap kirim</h3><p>Unduh PDF atau Word, atau cetak langsung dari browser dalam ukuran A4.</p></div>
+    </div>
+   </div>
+  </section>
+
+  <!-- ---------- CTA ---------- -->
+  <section class="lp-cta-s" aria-labelledby="cta-title">
+   <div class="geo" aria-hidden="true"><svg viewBox="0 0 260 260"><polygon fill="#0875F9" points="100,0 260,160 260,260 100,100"/><polygon fill="#0B2D6B" points="0,100 100,100 260,260 160,260"/><rect width="100" height="100" fill="#20A4F3"/></svg></div>
+   <div class="lp-w lp-pad">
+    <h2 id="cta-title" class="rv">Ready to <span class="ol">build</span> your future?</h2>
+    <div class="row-b rv" style="--d:.1s"><a class="btn y lg on-dark" href="#/app" style="--b-bg:var(--yellow);--b-fg:#071B49;--b-bd:var(--yellow);--sweep:#F8FAFC;--sweep-fg:#071B49">Mulai Sekarang <svg class="i go"><use href="#i-arrow"/></svg></a><small>Gratis, tanpa daftar. Mulai dari template kosong atau data contoh.</small></div>
+   </div>
+  </section>
+ </main>
+
+ <footer class="lp-foot on-dark">
+  <div class="lp-w lp-pad">
+   <div class="lp-foot__top">
+    <div><a class="lp-brand" href="#home" data-scroll="home"><img class="lm-logo-img" src="assets/img/logo-mark.png" width="34" height="34" alt=""><b>LAMARIN</b></a><p>Pembuat CV dan surat lamaran kerja yang berjalan sepenuhnya di browser Anda. Cepat, rapi, dan privat.</p></div>
+    <nav aria-label="Navigasi footer"><h4>Navigasi</h4><ul><li><a href="#home" data-scroll="home">Home</a></li><li><a href="#features" data-scroll="features">Features</a></li><li><a href="#templates" data-scroll="templates">Templates</a></li><li><a href="#about" data-scroll="about">About</a></li></ul></nav>
+    <nav aria-label="Aplikasi"><h4>Aplikasi</h4><ul><li><a href="#/app">Dashboard</a></li><li><a href="#/app/docs">My Documents</a></li><li><a href="#/app/new/cv">Buat CV</a></li><li><a href="#/app/new/surat">Buat Surat Lamaran</a></li></ul></nav>
+   </div>
+   <p class="lp-foot__word" aria-hidden="true">Lamarin</p>
+  </div>
+  <div class="lp-foot__bot"><div class="lp-w lp-pad" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;width:100%"><span>© 2026 Lamarin. Seluruh hak dilindungi.</span><span>CV &amp; Surat Lamaran Builder — data Anda tersimpan di perangkat Anda.</span></div></div>
+ </footer>
+</div>
+
+<!-- =====================================================
+     2. DASHBOARD (isi halaman dirender oleh assets/js/dashboard.js)
+     ===================================================== -->
+<div id="auth" aria-live="polite"></div>
+<div id="dash">
+ <div class="ds-scrim" id="dsScrim"></div>
+ <aside class="ds-side" id="dsSide" aria-label="Menu workspace">
+  <a class="ds-brand" href="#/" aria-label="Kembali ke halaman utama"><img class="lm-logo-img" src="assets/img/logo-mark.png" width="38" height="38" alt=""><span><b>LAMARIN</b><small>CV &amp; Surat Lamaran Builder</small></span></a>
+  <div class="ds-lbl">WORKSPACE</div>
+  <nav class="ds-nav" id="dsNav" aria-label="Halaman dashboard">
+   <span class="ds-ind" id="dsInd" aria-hidden="true"></span>
+   <button type="button" class="nv" data-p="home"><svg class="i"><use href="#i-grid"/></svg><span class="lb">Overview</span></button>
+   <button type="button" class="nv" data-p="docs"><svg class="i"><use href="#i-folder"/></svg><span class="lb">My Documents</span><span class="cnt" id="cntDocs">0</span></button>
+   <button type="button" class="nv act" data-n="cv"><svg class="i"><use href="#i-file"/></svg><span class="lb">Create CV</span><svg class="i sm plus"><use href="#i-plus"/></svg></button>
+   <button type="button" class="nv act" data-n="surat"><svg class="i"><use href="#i-mail"/></svg><span class="lb">Create Cover Letter</span><svg class="i sm plus"><use href="#i-plus"/></svg></button>
+   <button type="button" class="nv" data-p="tpl"><svg class="i"><use href="#i-layout"/></svg><span class="lb">Templates</span></button>
+   <button type="button" class="nv" data-p="fav"><svg class="i"><use href="#i-star"/></svg><span class="lb">Favorites</span><span class="cnt" id="cntFav">0</span></button>
+   <button type="button" class="nv" data-p="set"><svg class="i"><use href="#i-sliders"/></svg><span class="lb">Settings</span></button>
+  </nav>
+  <div class="ds-sp"></div>
+  <div class="ds-foot">
+   <div class="ds-user" id="dsUser" hidden><i id="dsUserI" aria-hidden="true"></i><span><b id="dsUserN"></b><small id="dsUserE"></small><small id="dsUserS" class="st"></small></span><button type="button" class="ibtn" id="dsOut" aria-label="Keluar" title="Keluar"><svg class="i"><use href="#i-back"/></svg></button></div>
+   <button type="button" class="ds-resume" id="resume" hidden>Lanjut mengedit <svg class="i sm"><use href="#i-arrow"/></svg></button>
+   <button type="button" class="ds-theme" id="thm" data-theme-toggle aria-pressed="false"><svg class="i"><use href="#i-moon"/></svg>Dark Mode<span class="ds-sw" aria-hidden="true"></span></button>
+   <a class="ds-back" href="#/"><svg class="i"><use href="#i-arrow"/></svg>Halaman utama</a>
+  </div>
+ </aside>
+ <div class="ds-wrap">
+  <header class="ds-top">
+   <button type="button" class="ibtn ds-burger" id="dsBurger" aria-label="Buka menu" aria-expanded="false" aria-controls="dsSide"><svg class="i"><use href="#i-menu"/></svg></button>
+   <div class="ds-crumb eyebrow"><span>Workspace</span><span aria-hidden="true">/</span><b id="dsCrumb">Overview</b></div>
+   <span class="ds-date" id="dsDate"></span>
+   <button type="button" class="btn pri sm" id="dsNew"><svg class="i sm"><use href="#i-plus"/></svg><span class="tx">Dokumen baru</span></button>
+  </header>
+  <main class="ds-main" id="dsMain" tabindex="-1"></main>
+ </div>
+</div>
+
+<!-- =====================================================
+     3. EDITOR (ID & struktur dipertahankan agar logika editor tetap bekerja)
+     ===================================================== -->
+<div class="app">
+ <aside class="rail">
+  <div class="logo" title="Dashboard"><img class="lm-logo-img" src="assets/img/logo-mark.png" width="40" height="40" alt="LAMARIN"></div>
+  <button class="railbtn on" id="rb-ed" title="Editor" aria-label="Editor"><svg class="i"><use href="#i-pencil"/></svg></button>
+  <button class="railbtn" id="rb-font" title="Font" aria-label="Font"><svg class="i"><use href="#i-type"/></svg></button>
+ </aside>
+
+ <section class="left">
+  <div class="fpanel">
+   <div class="fhead"><h2>Font</h2><button type="button" class="btn pri" id="fdone">Selesai</button></div>
+   <div class="fbody">
+    <h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>UKURAN FONT</h4>
+    <div class="sizes" id="fsizes"></div>
+    <h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>JENIS FONT</h4>
+    <div class="fonts" id="ffonts"></div>
+    <p class="fnote">Memilih template mengembalikan font bawaan template. Font seperti Poppins atau Saira perlu terpasang di komputer agar tampil sama di file Word. File PDF selalu memakai font yang Anda lihat di preview.</p>
+   </div>
+  </div>
+  <div class="top">
+   <button type="button" class="ibtn" id="backdash" title="Kembali ke dashboard (Alt+H)" aria-label="Kembali ke dashboard"><svg class="i"><use href="#i-back"/></svg></button>
+   <input id="judul" aria-label="Judul draft" maxlength="60">
+   <span id="topmeta"></span>
+   <div class="top-act" id="topact">
+    <div class="prog" id="prog"><span id="progt"></span><b>✓</b></div>
+    <span class="sp"></span>
+    <button class="reset" id="reset" title="Kosongkan semua isian">Kosongkan</button>
+   </div>
+  </div>
+  <div class="scroll" id="scroll">
+   <div class="docsw" role="group" aria-label="Jenis dokumen"><button type="button" data-doc="surat"><svg class="i sm"><use href="#i-mail"/></svg>Surat Lamaran</button><button type="button" data-doc="cv"><svg class="i sm"><use href="#i-file"/></svg>CV</button></div>
+   <div id="f-surat">
+
+   <div class="acc open" data-sec="diri">
+    <button type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg>Data Diri<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="body">
+     <div class="f"><label for="nama">Nama Lengkap <i>*</i></label><input id="nama" data-k="nama" autocomplete="name" placeholder="cth: Budi Santoso"></div>
+     <div class="f"><label for="tempat">Tempat Lahir <i>*</i></label><input id="tempat" data-k="tempat" placeholder="cth: Yogyakarta"></div>
+     <div class="f"><label for="tgl">Tanggal Lahir <i>*</i></label><input id="tgl" type="date" data-k="tgl"></div>
+     <div class="row">
+      <div class="f"><label for="jk">Jenis Kelamin <i>*</i></label><select id="jk" data-k="jk"><option>Laki-laki</option><option>Perempuan</option></select></div>
+      <div class="f"><label for="status">Status Pernikahan <i>*</i></label><select id="status" data-k="status"><option>Belum Menikah</option><option>Menikah</option><option>Cerai Hidup</option><option>Cerai Mati</option></select></div>
+     </div>
+     <div class="f"><label for="pend">Pendidikan Terakhir <i>*</i></label><input id="pend" data-k="pend" placeholder="cth: S1 Informatika"></div>
+     <div class="row">
+      <div class="f"><label for="email">Email <i>*</i></label><input id="email" type="email" data-k="email" autocomplete="email" placeholder="nama@email.com"></div>
+      <div class="f"><label for="hp">Nomor Telepon <i>*</i></label><input id="hp" type="tel" data-k="hp" autocomplete="tel" placeholder="08xxxxxxxxxx"></div>
+     </div>
+     <div class="f"><label for="alamat">Alamat <i>*</i></label><textarea id="alamat" data-k="alamat" placeholder="Jalan, kelurahan, kecamatan, kota, provinsi, kode pos"></textarea></div>
+     <div class="f"><label>Tanda Tangan</label>
+      <div class="sigbox" id="sigbox"></div>
+      <div class="btns">
+       <button type="button" class="btn sm" id="sigdraw">Gambar</button>
+       <button type="button" class="btn sm" id="sigup">Unggah foto</button>
+       <button type="button" class="btn sm" id="sigdel">Hapus</button>
+       <input type="file" id="sigfile" accept="image/*" hidden>
+      </div>
+      <small>Opsional. Foto tanda tangan di kertas putih otomatis dibuat transparan.</small>
+     </div>
+    </div>
+   </div>
+
+   <div class="acc" data-sec="posisi">
+    <button type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg>Posisi Pekerjaan<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="body">
+     <div class="f"><label for="posisi">Posisi yang Dilamar <i>*</i></label><input id="posisi" data-k="posisi" placeholder="cth: Staff IT"></div>
+    </div>
+   </div>
+
+   <div class="acc" data-sec="lamp">
+    <button type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Lampiran Berkas<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="body">
+     <div id="lamplist"></div>
+     <div class="addrow"><input id="lampnew" placeholder="Tambah lampiran lain…" maxlength="80"><button type="button" class="btn" id="lampadd">Tambah</button></div>
+    </div>
+   </div>
+
+   <div class="acc" data-sec="info">
+    <button type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></svg>Informasi Surat<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="body">
+     <div class="f"><label for="penerima">Penerima Surat <i>*</i></label><input id="penerima" data-k="penerima" placeholder="cth: HRD PT Maju Jaya"></div>
+     <div class="f"><label for="lokasi">Lokasi Penerima</label><input id="lokasi" data-k="lokasi" placeholder="Di tempat"></div>
+     <div class="row">
+      <div class="f"><label for="kota">Tempat Surat <i>*</i></label><input id="kota" data-k="kota" placeholder="cth: Bekasi"></div>
+      <div class="f"><label for="tglSurat">Tanggal Surat <i>*</i></label><input id="tglSurat" type="date" data-k="tglSurat"></div>
+     </div>
+    </div>
+   </div>
+   </div>
+   <div id="f-cv" hidden></div>
+  </div>
+ </section>
+
+ <section class="right">
+  <div class="tools">
+   <button type="button" class="btn" id="contoh" title="Isi dengan data contoh"><svg class="i sm"><use href="#i-eye"/></svg><span class="t">Contoh</span></button>
+   <button type="button" class="btn" id="scorebtn" hidden><svg class="i sm"><use href="#i-check"/></svg><span class="t">Skor CV</span></button>
+   <span class="sp"></span>
+   <button type="button" class="btn" id="fontbtn"><svg class="i sm"><use href="#i-type"/></svg><span class="t">Font</span></button>
+   <button type="button" class="btn teal" id="tplbtn"><svg class="i sm"><use href="#i-layout"/></svg><span class="t">Template</span></button>
+   <button type="button" class="btn" id="fromcv" hidden title="Isi data pelamar surat dari CV"><svg class="i sm"><use href="#i-down"/></svg><span class="t">Isi dari CV</span></button>
+   <button type="button" class="btn" id="printbtn" title="Cetak (Ctrl+P)"><svg class="i sm"><use href="#i-print"/></svg><span class="t">Cetak</span></button>
+   <div class="menu">
+    <button type="button" class="btn pri" id="dlbtn"><svg class="i sm"><use href="#i-download"/></svg>Download</button>
+    <div class="dd" id="dd">
+     <button type="button" id="dl-pdf" hidden>PDF (.pdf)<small>Siap kirim atau cetak, tampilan sama dengan preview</small></button>
+     <button type="button" id="dl-docx" hidden>Word (.docx)<small>Bisa diedit lagi di Word / Google Docs</small></button>
+     <button type="button" id="dl-html" hidden>HTML siap cetak<small>Buka lalu Cetak → Simpan sebagai PDF</small></button>
+     <button type="button" id="dl-copy">Salin teks surat<small>Tempel ke email atau aplikasi lain</small></button>
+    </div>
+   </div>
+  </div>
+  <div class="pv" id="pv">
+   <div class="zoom"><button type="button" id="zo" aria-label="Perkecil">−</button><span id="zv">82%</span><button type="button" id="zf" aria-label="Pas layar" title="Pas layar">⛶</button><button type="button" id="zi" aria-label="Perbesar">+</button></div>
+   <div class="stage"><div class="page" id="page"></div></div>
+  </div>
+ </section>
+
+ <nav class="tabs" aria-label="Panel editor"><button type="button" class="t1" id="t1"><svg class="i sm"><use href="#i-pencil"/></svg>Isi Data</button><button type="button" class="t2" id="t2"><svg class="i sm"><use href="#i-eye"/></svg>Pratinjau</button></nav>
+</div>
+
+<div class="modal" id="m-tpl"><div class="mc">
+ <h3>Pilih Template</h3><p>Mengubah tampilan huruf dan jarak surat. Isi surat tetap sama.</p>
+ <div class="tbar" id="tbar"><div class="chips" id="tchips"></div><div class="sws" id="tsws"></div></div>
+ <p id="tnote" style="margin:0 0 12px;font-size:12px">Warna berlaku untuk semua template Kreatif. Foto dan data diri diambil dari form.</p>
+ <div class="tpls" id="tpls"></div>
+ <div class="btns" style="margin-top:16px;justify-content:flex-end"><button type="button" class="btn pri" data-close>Selesai</button></div>
+</div></div>
+
+<div class="modal" id="m-photo"><div class="mc" style="max-width:420px">
+ <h3>Sesuaikan Foto</h3><p>Geser foto untuk mengatur posisi, lalu atur zoom. Pada template berfoto bulat, area di luar lingkaran putus-putus akan terpotong.</p>
+ <canvas id="pcv" width="320" height="320" style="display:block;width:100%;max-width:320px;margin:0 auto;border-radius:2px;touch-action:none;cursor:grab;background:#eee"></canvas>
+ <div style="display:flex;align-items:center;gap:10px;margin:14px auto 0;max-width:320px"><span style="font-size:12px;color:var(--mut)">Zoom</span><input type="range" id="pz" min="1" max="3" step="0.01" value="1" style="flex:1;accent-color:var(--green)" aria-label="Zoom foto"><button type="button" class="btn sm" id="prot" title="Putar 90°">Putar</button></div>
+ <div class="btns" style="margin-top:16px;justify-content:flex-end"><button type="button" class="btn" data-close>Batal</button><button type="button" class="btn pri" id="pok">Gunakan</button></div>
+</div></div>
+
+<div class="modal" id="m-sig"><div class="mc">
+ <h3>Gambar Tanda Tangan</h3><p>Tanda tangani di kotak di bawah dengan jari atau mouse.</p>
+ <canvas class="sigcv" id="cv" width="640" height="260"></canvas>
+ <div class="btns" style="margin-top:14px;justify-content:space-between">
+  <button type="button" class="btn" id="cvclear">Ulangi</button>
+  <span class="btns"><button type="button" class="btn" data-close>Batal</button><button type="button" class="btn pri" id="cvok">Gunakan</button></span>
+ </div>
+</div></div>
+
+<div class="modal" id="m-score"><div class="mc">
+ <h3>Skor CV</h3><p>Penilaian otomatis dari kelengkapan isi CV Anda. Ini panduan, bukan penilaian resmi.</p>
+ <div id="scorebody"></div>
+ <div class="btns" style="margin-top:14px;justify-content:flex-end"><button type="button" class="btn pri" data-close>Tutup</button></div>
+</div></div>
+
+<div class="modal" id="dlg"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/vendor/supabase.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/editor.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/dashboard.js"></script>
+<script src="assets/js/cloud.js"></script>
+<script src="assets/js/landing.js"></script>
+<script>
+/* Jika file CSS/JS tidak ikut ter-ekstrak (index.html dibuka langsung dari dalam zip), beri petunjuk. */
+window.addEventListener('load',function(){
+  var ok=getComputedStyle(document.documentElement).getPropertyValue('--green').trim();
+  if(ok&&window.LM)return;
+  var d=document.createElement('div');
+  d.setAttribute('style','position:fixed;inset:0;z-index:99999;background:#071B49;color:#F8FAFC;font:18px/1.6 Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:32px;text-align:center');
+  d.innerHTML='<div style="max-width:560px"><h1 style="font-size:28px;margin:0 0 12px">Folder belum diekstrak</h1><p>File pendukung (folder <b>assets</b>, docx.js, dll.) tidak ditemukan. Klik kanan file zip, pilih <b>Extract All / Ekstrak Semua</b>, lalu buka <b>index.html</b> dari folder hasil ekstrak.</p></div>';
+  document.body.appendChild(d);
+});
+</script>
+</body>
+</html>

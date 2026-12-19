@@ -1,0 +1,23 @@
+LAMARIN - CV & Surat Lamaran Builder (jalan lokal, tanpa install)
+
+Cara pakai: klik dua kali index.html (Chrome/Edge/Firefox). Halaman pertama adalah landing page;
+tombol "Mulai Sekarang" membuka dashboard, lalu pilih/buat dokumen untuk masuk ke editor.
+
+Struktur:
+- index.html               : landing page + shell dashboard + markup editor (ID editor dipertahankan)
+- assets/css/base.css      : font lokal, design tokens (tema terang/gelap), tombol, modal, toast
+- assets/css/landing.css   : landing page
+- assets/css/dashboard.css : sidebar & dashboard
+- assets/css/editor.css    : tampilan editor (+ aturan cetak)
+- assets/js/editor.js      : logika editor lama (form, preview, template, font, export PDF/Word, simpan) - tidak diubah
+                             kecuali: spinner pada toast & fungsi preview() untuk thumbnail
+- assets/js/common.js      : helper, tema, thumbnail dokumen
+- assets/js/dashboard.js   : router halaman, dokumen (localStorage), template, undo/redo, pintasan
+- assets/js/landing.js     : navbar, scroll, reveal, hero, galeri template
+- assets/fonts/            : Archivo & Inter (lokal)
+- docx.js, html2canvas.min.js, jspdf.umd.min.js : library ekspor Word & PDF (tetap di root)
+
+Rute (hash): #/ landing, #/app dashboard, #/app/docs|templates|favorites|settings, #/editor.
+Data tetap di localStorage yang sama (cvlb-docs-v2, lamaran-v1, dst.), jadi dokumen lama tetap muncul.
+Pintasan: Ctrl+S simpan, Ctrl+Z / Ctrl+Y undo/redo (di luar kolom teks), Alt+H dashboard, Ctrl+P cetak.
+Font dokumen tambahan (Poppins dsb.) memerlukan internet; tanpa internet dipakai font bawaan komputer.
