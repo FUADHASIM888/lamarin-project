@@ -1,0 +1,5 @@
+Library pihak ketiga di folder ini (dipakai fitur Impor CV, dimuat hanya saat fitur dipakai):
+
+pdf.min.js, pdf.worker.min.js  - PDF.js 3.11.174 (build legacy), Mozilla, lisensi Apache-2.0
+jszip.min.js                   - JSZip 3.10.1, lisensi MIT atau GPLv3 (dipakai di bawah MIT)
+supabase.js                    - Supabase JS client, lisensi MIT

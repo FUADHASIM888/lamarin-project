@@ -1,0 +1,50 @@
+import {PGlite} from '@electric-sql/pglite';import fs from 'fs';
+const db=new PGlite();
+await db.exec(`create role anon nologin; create role authenticated nologin;
+create schema auth; create table auth.users(id uuid primary key, raw_user_meta_data jsonb default '{}');
+create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
+grant usage on schema auth, public to anon, authenticated; grant execute on function auth.uid() to anon, authenticated;`);
+const sql=fs.readFileSync(new URL('../migrations/001_schema.sql', import.meta.url),'utf8');
+await db.exec(sql); await db.exec(sql); console.log('migrasi OK (dijalankan 2x, idempotent)');
+const A='11111111-1111-1111-1111-111111111111',B='22222222-2222-2222-2222-222222222222';
+await db.exec(`insert into auth.users(id,raw_user_meta_data) values ('${A}','{"full_name":"Alice"}'),('${B}','{"full_name":"Bob"}')`);
+let pass=0,fail=0;
+const ok=(n,c)=>{c?pass++:fail++;console.log((c?'PASS ':'FAIL ')+n)};
+const as=async(u,role,fn)=>{await db.exec(`set role ${role}; select set_config('request.jwt.claim.sub','${u||''}',false)`);try{return await fn()}finally{await db.exec('reset role')}};
+const tryq=async(q,p)=>{try{const r=await db.query(q,p);return {r:r.rows,n:r.affectedRows??r.rows.length}}catch(e){return {e:e.message}}};
+ok('trigger membuat profil otomatis',(await db.query('select count(*)::int c from public.profiles')).rows[0].c===2);
+let docA;
+await as(A,'authenticated',async()=>{
+  docA=(await tryq(`insert into cv_documents(user_id,name,client_id,data) values ('${A}','CV Alice','L1','{"x":1}') returning id`)).r[0].id;
+  ok('A bisa insert dokumen sendiri',!!docA);
+  await tryq(`insert into cover_letters(user_id,name,client_id) values ('${A}','Surat A','S1')`);
+  await tryq(`insert into job_applications(user_id,company_name,job_position,cv_id) values ('${A}','PT X','Dev','${docA}')`);
+  await tryq(`update cv_documents set data='{"x":2}' where id='${docA}'`);
+  ok('versi tersimpan saat data berubah',(await tryq('select count(*)::int c from document_versions')).r[0].c===1);
+  ok('duplikat client_id ditolak (migrasi idempotent)',!!(await tryq(`insert into cv_documents(user_id,name,client_id) values ('${A}','dup','L1')`)).e);
+  ok('A tidak bisa pakai user_id orang lain',!!(await tryq(`insert into cv_documents(user_id,name) values ('${B}','palsu')`)).e);
+  ok('status tidak valid ditolak',!!(await tryq(`insert into job_applications(user_id,company_name,job_position,status) values ('${A}','a','b','hacked')`)).e);
+  ok('URL sertifikat javascript: ditolak',!!(await tryq(`insert into certificates(user_id,title,credential_url) values ('${A}','t','javascript:alert(1)')`)).e);
+});
+await as(B,'authenticated',async()=>{
+  for(const t of ['cv_documents','cover_letters','job_applications','document_versions','profiles'])
+    ok('B tidak bisa baca '+t+' milik A',(await tryq(`select * from ${t} where ${t==='profiles'?'id':'user_id'}='${A}'`)).r.length===0);
+  ok('B tidak bisa update dokumen A',(await tryq(`update cv_documents set name='hack' where id='${docA}'`)).n===0);
+  ok('B tidak bisa hapus dokumen A',(await tryq(`delete from cv_documents where id='${docA}'`)).n===0);
+  ok('B tidak bisa memindahkan dokumen ke dirinya',(await tryq(`update cv_documents set user_id='${B}' where id='${docA}'`)).n===0);
+  ok('B tidak bisa lampirkan CV milik A ke lamarannya',!!(await tryq(`insert into job_applications(user_id,company_name,job_position,cv_id) values ('${B}','c','p','${docA}')`)).e);
+  ok('B tidak bisa catat audit atas nama A',!!(await tryq(`insert into audit_log(user_id,event) values ('${A}','x')`)).e);
+  ok('B tidak bisa tulis versi langsung',!!(await tryq(`insert into document_versions(user_id,doc_type,doc_id,data) values ('${B}','cv','${docA}','{}')`)).e);
+});
+await as(A,'authenticated',async()=>{
+  ok('dokumen A masih utuh',(await tryq(`select name from cv_documents where id='${docA}'`)).r[0].name==='CV Alice');
+  await tryq(`insert into audit_log(user_id,event) values ('${A}','login')`);
+  ok('audit tidak bisa diubah',(await tryq(`update audit_log set event='x'`)).e!==undefined);
+  ok('audit tidak bisa dihapus',(await tryq(`delete from audit_log`)).e!==undefined);
+});
+await as('', 'anon',async()=>{ok('anon tidak bisa baca dokumen',!!(await tryq('select * from cv_documents')).e)});
+await as(A,'authenticated',async()=>{await tryq('select delete_my_account()')});
+const left=(await db.query(`select (select count(*) from cv_documents)::int d,(select count(*) from job_applications)::int j,(select count(*) from profiles where id='${A}')::int p`)).rows[0];
+ok('hapus akun menghapus semua data A',left.d===0&&left.j===0&&left.p===0);
+await as(B,'authenticated',async()=>ok('profil B tetap ada setelah A dihapus',(await tryq('select 1 from profiles')).r.length===1));
+console.log(`\n${pass} lulus, ${fail} gagal`);
