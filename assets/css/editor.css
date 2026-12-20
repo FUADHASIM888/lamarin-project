@@ -210,6 +210,7 @@ html[data-theme=dark] .addit:hover{background:var(--yellow);color:#071B49}
   .right,.pv,.stage{display:block!important;position:static!important;overflow:visible!important;background:#fff!important;padding:0!important;height:auto!important}
   .page{zoom:1!important;transform:none!important;box-shadow:none!important;margin:0!important;width:210mm!important}
 }
+<<<<<<< HEAD
 
 /* ---------- impor CV ---------- */
 .impbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border:1.5px dashed var(--line-2);border-radius:var(--r);padding:12px 14px;margin-bottom:14px;background:var(--panel)}
@@ -239,3 +240,5 @@ html[data-theme=dark] .addit:hover{background:var(--yellow);color:#071B49}
 .imp-mode input{margin-top:3px}.imp-mode b{display:block;font-size:13px}.imp-mode small{display:block;font-size:11.5px;color:var(--mut);line-height:1.4}
 .imp-chk{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;margin-top:10px;cursor:pointer}
 .imp-chk input{margin-top:2px}
+=======
+>>>>>>> 52aa3e2f55016cc6bb44d3d230e12fc77b44d7c7

@@ -21,6 +21,7 @@ Rute (hash): #/ landing, #/app dashboard, #/app/docs|templates|favorites|setting
 Data tetap di localStorage yang sama (cvlb-docs-v2, lamaran-v1, dst.), jadi dokumen lama tetap muncul.
 Pintasan: Ctrl+S simpan, Ctrl+Z / Ctrl+Y undo/redo (di luar kolom teks), Alt+H dashboard, Ctrl+P cetak.
 Font dokumen tambahan (Poppins dsb.) memerlukan internet; tanpa internet dipakai font bawaan komputer.
+<<<<<<< HEAD
 
 FITUR IMPOR CV
 - Buka dari form CV (tombol "Impor dari CV lama") atau dari dialog "Dokumen baru" > "Impor CV lama".
@@ -28,3 +29,5 @@ FITUR IMPOR CV
 - Tidak bisa: PDF hasil scan/foto, dan PDF dari tombol "PDF" Lamarin (berisi gambar). Impor file Word-nya.
 - File: assets/js/cvimport.js (parser), assets/js/cvimport-ui.js (modal), assets/vendor/pdf*.js dan jszip.min.js (dimuat hanya saat dipakai).
 - Uji parser: node tests/cvimport.test.js
+=======
+>>>>>>> 52aa3e2f55016cc6bb44d3d230e12fc77b44d7c7
